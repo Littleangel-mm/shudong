@@ -1,0 +1,184 @@
+/* 按钮基础样式优化 */
+:root {
+  --primary-color: #409eff;
+  --success-color: #67c23a;
+  --warning-color: #e6a23c;
+  --danger-color: #f56c6c;
+  --info-color: #909399;
+  
+  --primary-hover: #66b1ff;
+  --success-hover: #85ce61;
+  --warning-hover: #ebb563;
+  --danger-hover: #f78989;
+  --info-hover: #a6a9ad;
+  
+  --button-transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+  --button-border-radius: 4px;
+  --button-padding: 8px 16px;
+}
+
+/* 帖子管理按钮样式 */
+.post-list-container .el-button {
+  position: relative;
+  overflow: hidden;
+  transition: var(--button-transition);
+  border-radius: var(--button-border-radius);
+  padding: var(--button-padding);
+  font-weight: 500;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.post-list-container .el-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.post-list-container .el-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* 添加按钮特效 */
+.post-list-container .el-button::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: width 0.6s, height 0.6s, opacity 0.6s;
+}
+
+.post-list-container .el-button:active::after {
+  width: 200px;
+  height: 200px;
+  opacity: 1;
+  transition: 0s;
+}
+
+/* 帖子管理按钮类型样式 */
+.post-list-container .el-button--primary {
+  background: linear-gradient(135deg, var(--primary-color), #1989fa);
+  border-color: var(--primary-color);
+}
+
+.post-list-container .el-button--success {
+  background: linear-gradient(135deg, var(--success-color), #5daf34);
+  border-color: var(--success-color);
+}
+
+.post-list-container .el-button--warning {
+  background: linear-gradient(135deg, var(--warning-color), #d48e24);
+  border-color: var(--warning-color);
+}
+
+.post-list-container .el-button--danger {
+  background: linear-gradient(135deg, var(--danger-color), #e64242);
+  border-color: var(--danger-color);
+}
+
+/* 咨询列表按钮样式 */
+.consultation-list-container .el-button {
+  position: relative;
+  overflow: hidden;
+  transition: var(--button-transition);
+  border-radius: var(--button-border-radius);
+  padding: var(--button-padding);
+  font-weight: 500;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.consultation-list-container .el-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.consultation-list-container .el-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* 添加按钮特效 */
+.consultation-list-container .el-button::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: width 0.6s, height 0.6s, opacity 0.6s;
+}
+
+.consultation-list-container .el-button:active::after {
+  width: 200px;
+  height: 200px;
+  opacity: 1;
+  transition: 0s;
+}
+
+/* 咨询列表按钮类型样式 */
+.consultation-list-container .el-button--primary {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  border-color: #4f46e5;
+  color: white;
+}
+
+.consultation-list-container .el-button--primary:hover {
+  background: linear-gradient(135deg, #818cf8, #6366f1);
+  border-color: #6366f1;
+}
+
+.consultation-list-container .el-button--success {
+  background: linear-gradient(135deg, #10b981, #059669);
+  border-color: #059669;
+  color: white;
+}
+
+.consultation-list-container .el-button--success:hover {
+  background: linear-gradient(135deg, #34d399, #10b981);
+  border-color: #10b981;
+}
+
+.consultation-list-container .el-button--warning {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  border-color: #d97706;
+  color: white;
+}
+
+.consultation-list-container .el-button--warning:hover {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  border-color: #f59e0b;
+}
+
+.consultation-list-container .el-button--danger {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  border-color: #dc2626;
+  color: white;
+}
+
+.consultation-list-container .el-button--danger:hover {
+  background: linear-gradient(135deg, #f87171, #ef4444);
+  border-color: #ef4444;
+}
+
+/* 表格内按钮样式优化 */
+.post-list-container .el-table .el-button,
+.consultation-list-container .el-table .el-button {
+  padding: 6px 12px;
+  margin: 0 4px;
+  font-size: 13px;
+}
+
+/* 表格内按钮组样式 */
+.post-list-container .el-table .el-button + .el-button,
+.consultation-list-container .el-table .el-button + .el-button {
+  margin-left: 8px;
+}
